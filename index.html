@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>らんまくん 12時間耐久配信</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Rubik:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a sticker-sheet broadcast flyer. Thick ink outlines, hard offset shadows,
+   tilted badges, polka-dot lavender. Same sections: tally bar, title, countdown, rundown, cast. Single light theme by choice. */
+:root {
+  --bg: #f3ecff;        /* pale lavender background */
+  --ink: #22104a;       /* outlines and text */
+  --card: #ffffff;      /* sticker surfaces */
+  --main: #8b3dff;      /* main color: purple */
+  --sun: #ffd43b;       /* highlight yellow */
+  --sub: #ff4fa0;       /* secondary accent: pink */
+  --mute: #65588c;
+  --font-display: "Dela Gothic One", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-body: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
+  --font-num: "Rubik", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --shadow: 5px 5px 0 var(--ink);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(color-mix(in srgb, var(--sub) 22%, transparent) 2px, transparent 2.5px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 500;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--main); outline-offset: 3px; }
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.mono { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+
+/* ---------- Header ---------- */
+.bar { position: sticky; top: 0; z-index: 20; background: var(--card); border-bottom: 3px solid var(--ink); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+.tally {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-num); font-size: 13px; font-weight: 800; letter-spacing: .12em;
+  padding: 5px 14px; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--card);
+}
+.tally i { width: 10px; height: 10px; border-radius: 50%; background: var(--mute); border: 2px solid var(--ink); }
+.tally.live { background: var(--main); color: #fff; }
+.tally.live i { background: var(--sun); animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .3; } }
+.bar nav { display: flex; gap: 10px; font-size: 14px; font-weight: 700; }
+.bar nav a { text-decoration: none; padding: 6px 14px; border-radius: 999px; border: 2.5px solid transparent; }
+.bar nav a:hover { border-color: var(--ink); background: var(--sun); }
+
+/* ---------- Hero ---------- */
+.hero { padding: 64px 0 72px; position: relative; overflow: hidden; }
+.hero .meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; font-weight: 700; }
+.hero .meta span {
+  background: var(--card); border: 2.5px solid var(--ink); border-radius: 999px; padding: 4px 14px;
+}
+.hero .meta span:first-child { background: var(--sun); transform: rotate(-4deg); }
+.hero .meta b { font-weight: 800; }
+.title {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(64px, 15vw, 184px); line-height: .95; letter-spacing: .01em;
+  margin: 28px 0 14px; text-wrap: balance;
+  -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill;
+  text-shadow: 6px 6px 0 var(--ink);
+}
+.title .en { display: block; color: var(--main); }
+.title .en:nth-child(2) { color: var(--sun); }
+.title .en span { color: var(--sub); }
+.title-ja {
+  display: inline-block; font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(20px, 3.4vw, 36px); margin: 0 0 24px; letter-spacing: .04em;
+  background: var(--ink); color: #fff; padding: 6px 18px; border-radius: 10px; transform: rotate(-1.5deg);
+}
+.tagline { max-width: 34em; font-size: 16px; margin: 0 0 36px; }
+.hero-row { display: flex; flex-wrap: wrap; gap: 24px 32px; align-items: end; }
+.hero-row > div:first-child {
+  background: var(--card); border: 3px solid var(--ink); border-radius: 20px; padding: 16px 22px; box-shadow: var(--shadow);
+}
+.count { display: flex; gap: 12px; align-items: start; }
+.count div { display: grid; justify-items: center; }
+.count b { font-family: var(--font-num); font-size: clamp(34px, 6vw, 54px); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.count div:nth-child(1) b { color: var(--main); }
+.count div:nth-child(3) b { color: var(--sub); }
+.count span { font-family: var(--font-num); font-size: 11px; font-weight: 800; letter-spacing: .15em; color: var(--mute); margin-top: 6px; }
+.count .sep { font-family: var(--font-num); font-size: clamp(30px, 5vw, 46px); font-weight: 800; color: var(--mute); line-height: 1; }
+.count-label { font-size: 13px; font-weight: 800; margin-bottom: 8px; }
+.cta {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: var(--main); color: #fff; text-decoration: none;
+  font-weight: 800; font-size: 17px; padding: 18px 30px; border-radius: 999px;
+  border: 3px solid var(--ink); box-shadow: var(--shadow);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.cta:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+.cta:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+.cta svg { width: 18px; height: 18px; }
+/* hero: title on the left, host card on the right */
+.hero-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px 48px;
+  grid-template-areas: "main host" "row host"; align-items: start;
+}
+.hero-main { grid-area: main; min-width: 0; }
+.hero-row { grid-area: row; }
+.hero .title { font-size: clamp(56px, 10.5vw, 132px); }
+.host {
+  grid-area: host; align-self: center; position: relative;
+  background: var(--card); border: 3px solid var(--ink); border-radius: 28px; box-shadow: 8px 8px 0 var(--main);
+  padding: 44px 28px 28px; display: grid; justify-items: center; text-align: center; gap: 4px;
+  transform: rotate(2deg);
+}
+.host-badge {
+  position: absolute; top: -20px; left: 50%; translate: -50% 0; white-space: nowrap;
+  font-family: var(--font-display); font-size: 18px; letter-spacing: .06em;
+  background: var(--sun); border: 3px solid var(--ink); border-radius: 999px; padding: 4px 20px;
+  transform: rotate(-4deg);
+}
+.host .av {
+  width: 176px; height: 176px; font-size: 64px; margin-bottom: 14px;
+  border: 4px solid var(--ink); box-shadow: 0 0 0 8px var(--main), 0 0 0 11px var(--ink);
+}
+.host-label { font-size: 13px; font-weight: 800; color: var(--main); letter-spacing: .1em; margin-top: 10px; }
+.host-name { font-family: var(--font-display); font-size: 30px; line-height: 1.3; }
+.host-msg {
+  margin: 12px 0 0; font-size: 14px; line-height: 1.7; text-align: left;
+  background: var(--bg); border: 2.5px solid var(--ink); border-radius: 16px; padding: 12px 16px; position: relative;
+}
+.host-msg::before {
+  content: ""; position: absolute; top: -10px; left: 50%; width: 16px; height: 16px; background: var(--bg);
+  border-left: 2.5px solid var(--ink); border-top: 2.5px solid var(--ink); transform: translateX(-50%) rotate(45deg);
+}
+.host-link {
+  margin-top: 16px; text-decoration: none; font-weight: 800; font-size: 14px;
+  background: var(--main); color: #fff; border: 2.5px solid var(--ink); border-radius: 999px; padding: 8px 20px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.host-link:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "host" "row"; }
+  .host { width: min(100%, 380px); justify-self: center; margin: 24px 0 16px; transform: rotate(1deg); }
+}
+
+/* ---------- Section heading ---------- */
+section.block { padding: 72px 0; }
+#timetable { background: var(--main); border-block: 3px solid var(--ink); background-image: none; }
+#timetable .head h2 small { color: #fff; }
+.head { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+.head h2 {
+  font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 7vw, 72px); line-height: 1; margin: 0;
+  color: #fff; -webkit-text-stroke: 2.5px var(--ink); paint-order: stroke fill; text-shadow: 4px 4px 0 var(--ink);
+}
+.head h2 small {
+  display: block; font-family: var(--font-body); font-weight: 800; font-size: 15px; letter-spacing: .1em; margin-top: 14px;
+  color: var(--ink); -webkit-text-stroke: 0; text-shadow: none;
+}
+.head .note { font-size: 13px; font-weight: 800; background: var(--card); border: 2.5px solid var(--ink); border-radius: 999px; padding: 4px 14px; }
+
+/* ---------- Timetable ---------- */
+.rundown { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.cue {
+  display: grid; grid-template-columns: 52px 160px 1fr auto; gap: 20px; align-items: center;
+  padding: 20px 22px; position: relative;
+  background: var(--card); border: 3px solid var(--ink); border-radius: 18px; box-shadow: var(--shadow);
+}
+.cue .no {
+  font-family: var(--font-num); font-weight: 800; font-size: 15px; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--bg); border: 2.5px solid var(--ink);
+}
+.cue .time { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 21px; font-weight: 800; }
+.cue .time small { display: block; font-size: 12px; font-weight: 600; color: var(--mute); }
+.cue h3 { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.45; }
+.cue p { margin: 2px 0 0; font-size: 13px; color: var(--mute); }
+.cue .who { display: flex; }
+.cue .who .av { width: 38px; height: 38px; font-size: 13px; border: 2.5px solid var(--ink); margin-left: -10px; box-shadow: none; }
+.cue .who .av:first-child { margin-left: 0; }
+.cue .state {
+  position: absolute; left: 18px; top: -14px; font-family: var(--font-num); font-size: 12px; font-weight: 800;
+  letter-spacing: .1em; padding: 2px 12px; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--card);
+}
+.cue.done { opacity: .55; box-shadow: 2px 2px 0 var(--ink); }
+.cue.now { background: #efe3ff; transform: rotate(-.6deg); }
+.cue.now .state { background: var(--main); color: #fff; }
+.cue.next .state { background: var(--sub); color: #fff; }
+
+/* ---------- Cast ---------- */
+.cast { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 22px; }
+.member {
+  background: var(--card); padding: 30px 18px 22px; display: grid; justify-items: center; text-align: center; gap: 2px;
+  text-decoration: none; position: relative; border: 3px solid var(--ink); border-radius: 22px; box-shadow: var(--shadow);
+  transition: transform .15s ease;
+}
+.member:nth-child(odd) { transform: rotate(-1.2deg); }
+.member:nth-child(even) { transform: rotate(1.2deg); }
+.member:hover { transform: rotate(0) translateY(-4px); }
+.member.is-host { background: #f6efff; box-shadow: 5px 5px 0 var(--main), 8px 8px 0 var(--ink); }
+.member.is-host .ch { background: var(--main); color: #fff; }
+.member .ch {
+  position: absolute; top: -13px; left: 50%; translate: -50% 0; font-family: var(--font-num); font-size: 11px; font-weight: 800;
+  letter-spacing: .1em; background: var(--sun); border: 2.5px solid var(--ink); border-radius: 999px; padding: 1px 12px;
+}
+.member .av { width: 112px; height: 112px; font-size: 38px; margin-bottom: 14px; border: 3px solid var(--ink); }
+.member .name { font-weight: 800; font-size: 18px; line-height: 1.4; }
+.member .role {
+  font-size: 12px; font-weight: 800; color: var(--main); margin-top: 4px;
+  border: 2px solid currentColor; border-radius: 999px; padding: 0 10px;
+}
+.av {
+  border-radius: 50%; overflow: hidden; display: grid; place-items: center; flex: none;
+  font-family: var(--font-display); color: #fff; background: var(--sub);
+}
+.av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- Footer ---------- */
+footer { padding: 48px 0 64px; background: var(--ink); color: #fff; border-top: 3px solid var(--ink); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center; }
+.hashtag { font-family: var(--font-display); font-size: clamp(28px, 5vw, 48px); margin: 0; color: var(--sun); }
+footer p { margin: 0; font-size: 13px; }
+
+/* ---------- Load sequence: title pops in like a sticker ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .title .en { animation: pop .6s cubic-bezier(.3,1.6,.5,1) both; }
+  .title .en:nth-child(2) { animation-delay: .12s; }
+  @keyframes pop { 0% { transform: scale(.85) rotate(-3deg); } 100% { transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tally.live i { animation: none; }
+}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 720px) {
+  .bar nav { display: none; }
+  .hero { padding-top: 40px; }
+  .title { -webkit-text-stroke-width: 2px; text-shadow: 4px 4px 0 var(--ink); }
+  .cue { grid-template-columns: 1fr auto; gap: 6px 14px; padding: 24px 16px 16px; }
+  .cue .no { display: none; }
+  .cue .time { grid-column: 1 / -1; font-size: 18px; }
+  .cue .time small { display: inline; margin-left: 8px; }
+  .cast { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .member .av { width: 84px; height: 84px; font-size: 28px; }
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <span class="tally" id="tally"><i></i><span id="tally-text">STANDBY</span></span>
+    <nav aria-label="ページ内リンク">
+      <a href="#timetable">タイムテーブル</a>
+      <a href="#cast">出演者</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-main">
+      <div class="meta mono" id="meta"></div>
+      <h1 class="title" id="title"></h1>
+      <p class="title-ja" id="title-ja"></p>
+      <p class="tagline" id="tagline"></p>
+      </div>
+      <aside class="host" id="host" aria-label="主催"></aside>
+      <div class="hero-row">
+        <div>
+          <div class="count-label" id="count-label">配信開始まで</div>
+          <div class="count" id="count" aria-live="off"></div>
+        </div>
+        <a class="cta" id="cta" href="#">
+          <span id="cta-text">配信ページを開く</span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="timetable">
+    <div class="wrap">
+      <div class="head">
+        <h2>TIMETABLE<small>タイムテーブル</small></h2>
+        <span class="note" id="tt-note"></span>
+      </div>
+      <ol class="rundown" id="rundown"></ol>
+    </div>
+  </section>
+
+  <section class="block" id="cast">
+    <div class="wrap">
+      <div class="head">
+        <h2>CAST<small>出演者</small></h2>
+        <span class="note" id="cast-note"></span>
+      </div>
+      <div class="cast" id="cast-grid"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="hashtag" id="hashtag"></p>
+    <p id="credit"></p>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   ここを書き換えるだけでLPの中身が変わります（すべてサンプル）
+   - icon: 画像ファイルのパス（例 "images/aoi.png"）か data: URI。
+           空なら名前の頭文字＋color のアイコンを表示します
+   - link: 出演者のチャンネル等のURL（空ならリンクなし）
+   - host: 主催者。cast の id を指定すると、タイトル横の大きなカードと出演者一覧の先頭に表示されます
+   - タイムテーブルの時刻は開始日を基準に、前の枠より早い時刻なら翌日として扱います
+   ========================================================= */
+const EVENT = {
+  titleEn: ["12時間", "耐久配信<span>!</span>"],
+  titleJa: "12 HOUR ENDURANCE LIVE",
+  edition: "12H LIVE",
+  tagline: "お昼の11時半から夜の11時半まで、12時間ノンストップ。ゲーム、トーク、歌枠をみんなでつないで走り切ります。",
+  date: "2026-12-19",
+  start: "11:30",
+  end: "23:30",
+  timezone: "+09:00",
+  platform: { name: "Twitcasting", url: "https://twitcasting.tv/c:ranranranmakun" },
+  hashtag: "#12時間耐久配信",
+  organizer: "主催：らんまくん",
+
+  host: {
+    id: "ranranranmakun",
+    label: "企画・主催",
+    message: "12時間、最後まで笑って走り切ります！ちょっとでも覗きに来てくれたらうれしいです。",
+  },
+
+  cast: [
+    { id: "ranranranmakun", name: "らんまくん", role: "主催",     color: "#8b3dff", icon: "https://imagegw02.twitcasting.tv/image3s/img-twitcasting.s3-us-west-1.amazonaws.com/8f/13/65c0fa1fc136c_64.jpg", link: "https://twitcasting.tv/c:ranranranmakun" },
+    { id: "minu_1024",  name: "みぬた",   role: "配信者",            color: "#3b6cff", icon: "https://imagegw02.twitcasting.tv/image3s/img-twitcasting.s3-us-west-1.amazonaws.com/e4/26/6a50fc74bed98_64.jpg", link: "https://twitcasting.tv/minu_1024" },
+    { id: "c:fenikuro_",  name: "ふぇにくろ", role: "配信者",            color: "#8b4dff", icon: "https://imagegw02.twitcasting.tv/image3s/img-twitcasting.s3-us-west-1.amazonaws.com/a8/58/6a4e45d8616d5_64.jpg", link: "https://twitcasting.tv/c:fenikuro_" },
+    { id: "ib_3rd",  name: "白珠(シラタマ)",       role: "配信者",    color: "#13a88a", icon: "https://imagegw02.twitcasting.tv/image3s/pbs.twimg.com/profile_images/2118972513372045312/4mkIj1Z0_normal.png", link: "https://twitcasting.tv/ib_3rd" },
+    { id: "NORISTRY2525",  name: "NORISTRY🌻減量期",   role: "歌い手",      color: "#ff7a3d", icon: "https://pbs.twimg.com/profile_images/2108491292099657728/Dycl9Ltz.jpg", link: "https://x.com/NORISTRY2525" },
+    { id: "su1_minazuk1", name: "水月スイ【待宵】",   role: "配信者",    color: "#5a6a8a", icon: "https://imagegw02.twitcasting.tv/image3s/img-twitcasting.s3-us-west-1.amazonaws.com/5a/99/6a3dbe490f25d_64.jpg", link: "https://twitcasting.tv/su1_minazuk1" },
+    { id: "c:pochiinu",  name: "ぽちいぬ🐶＠売れたい",   role: "配信者", color: "#2bb5e0", icon: "https://imagegw02.twitcasting.tv/image3s/img-twitcasting.s3-us-west-1.amazonaws.com/a7/a6/64072ef52daaf_64.jpg", link: "https://twitcasting.tv/c:pochiinu" },
+    { id: "c:siruetto5567", name: "しるえっと❕", role: "配信者", color: "#2bb5e0", icon: "https://imagegw02.twitcasting.tv/image3s/img-twitcasting.s3-us-west-1.amazonaws.com/2f/c5/64c8d172adddb_64.jpg", link: "https://twitcasting.tv/c:siruetto5567"},
+    { id: "kai72954787", name: "かえくん", role: "配信者", color: "#2bb5e0", icon: "https://imagegw02.twitcasting.tv/image3s/pbs.twimg.com/profile_images/1203103920970534912/-UXXYBdm_bigger.jpg", link: "https://twitcasting.tv/kai72954787"},
+    { id: "c:pien_okini", name: "シュウエムラ", role: "配信者", color: "#2bb5e0", icon: "https://imagegw02.twitcasting.tv/image3s/img-twitcasting.s3-us-west-1.amazonaws.com/14/8a/6544c1f8d9a32_64.jpg", link: "https://twitcasting.tv/c:pien_okini"},
+    { id: "c:btch_2nd", name: "おっちくん", role: "配信者", color: "#2bb5e0", icon: "https://imagegw02.twitcasting.tv/image3s/img-twitcasting.s3-us-west-1.amazonaws.com/1a/a2/67eab7368bdf0_64.jpg", link: "https://twitcasting.tv/c:btch_2nd"},
+    { id: "c:kanna0kyun2", name: "かんなちゃろ", role: "配信者", color: "#2bb5e0", icon: "https://imagegw02.twitcasting.tv/image3s/img-twitcasting.s3-us-west-1.amazonaws.com/34/49/68fdccae2a9a6_64.jpg", link: "https://twitcasting.tv/c:kanna0kyun2"},
+    { id: "sdhr1192", name: "Sadaharu┼", role: "配信者", color: "#2bb5e0", icon: "https://imagegw02.twitcasting.tv/image3s/img-twitcasting.s3-us-west-1.amazonaws.com/32/57/68d530ec42cdf_64.jpg", link: "https://twitcasting.tv/sdhr1192"},
+    { id: "roronishitagae", name: "ろろ", role: "配信者", color: "#2bb5e0", icon: "https://imagegw02.twitcasting.tv/image3s/pbs.twimg.com/profile_images/2112725871484338177/oiXedSxP_bigger.jpg", link: "https://twitcasting.tv/roronishitagae"},
+    { id: "p_q1n", name: "るんくん", role: "配信者", color: "#2bb5e0", icon: "https://imagegw02.twitcasting.tv/image3s/pbs.twimg.com/profile_images/1907110858167324672/Cf0G2s_0_bigger.jpg", link: "https://twitcasting.tv/p_q1n"},
+    { id: "c:hinata_z", name: "ひなた", role: "配信者", color: "#2bb5e0", icon: "https://imagegw02.twitcasting.tv/image3s/img-twitcasting.s3-us-west-1.amazonaws.com/65/92/69cd37f4ccadd_64.jpg", link: "https://twitcasting.tv/c:hinata_z"},
+    { id: "c:miru_nico_nico_", name: "みうる", role: "配信者", color: "#2bb5e0", icon: "https://imagegw02.twitcasting.tv/image3s/img-twitcasting.s3-us-west-1.amazonaws.com/c4/11/6a82d43cded03_64.jpg", link: "https://twitcasting.tv/c:miru_nico_nico_"},
+  ],
+
+  timetable: [
+    { start: "11:30", end: "12:00", title: "開会式＆12時間マラソン", note: "", cast: ["ranranranmakun"] },
+    { start: "12:00", end: "14:00", title: "予算1000円料理配信", note: "", cast: ["kai72954787", "c:kanna0kyun2", "sdhr1192", "ranranranmakun"] },
+    { start: "14:00", end: "16:00", title: "学力テスト", note: "", cast: ["c:pochiinu", "ib_3rd", "roronishitagae", "su1_minazuk1"] },
+    { start: "16:00", end: "18:00", title: "人狼", note: "", cast: ["c:siruetto5567", "c:pochiinu", "c:pien_okini", "p_q1n", "c:hinata_z", "ranranranmakun"] },
+    { start: "18:00", end: "20:00", title: "歌うま王座", note: "", cast: ["minu_1024", "NORISTRY2525", "c:fenikuro_", "", "ranranranmakun"] },
+    { start: "20:00", end: "22:00", title: "値段あておごり", note: "", cast: ["su1_minazuk1", "c:btch_2nd", "c:kanna0kyun2", "ranranranmakun"] },
+    { start: "22:00", end: "24:00", title: "飲み雑", note: "", cast: ["kai72954787", "minu_1024", "ib_3rd", "c:fenikuro_", "ranranranmakun"] },
+    { start: "24:00", end: "25:00", title: "閉会式", note: "", cast: ["ranranranmakun"] },
+  ],
+};
+</script>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const castById = Object.fromEntries(EVENT.cast.map((c) => [c.id, c]));
+  const pad = (n) => String(n).padStart(2, "0");
+
+  // Turn "HH:MM" into real Dates, rolling over midnight in order
+  const base = new Date(`${EVENT.date}T00:00:00${EVENT.timezone}`);
+  let lastMin = -1, dayOffset = 0;
+  function toDate(hhmm) {
+    const [h, m] = hhmm.split(":").map(Number);
+    const min = h * 60 + m;
+    if (min < lastMin) dayOffset += 1;
+    lastMin = min;
+    return new Date(base.getTime() + (dayOffset * 1440 + min) * 60000);
+  }
+  const eventStart = toDate(EVENT.start);
+  const slots = EVENT.timetable.map((s) => ({ ...s, s: toDate(s.start), e: toDate(s.end) }));
+  const eventEnd = slots.length ? slots[slots.length - 1].e : eventStart;
+
+  function avatar(c) {
+    if (!c) return "";
+    const inner = c.icon
+      ? `<img src="${esc(c.icon)}" alt="">`
+      : esc([...c.name.replace(/\s/g, "")][0] || "?");
+    const bg = c.icon ? "" : `background:linear-gradient(135deg, ${esc(c.color)}, color-mix(in srgb, ${esc(c.color)} 70%, #fff));`;
+    return `<span class="av" style="${bg}" title="${esc(c.name)}">${inner}</span>`;
+  }
+
+  // ---- Static parts
+  // Format a Date in the event's timezone as "YYYY.MM.DD (曜)"
+  const tzMin = (EVENT.timezone[0] === "-" ? -1 : 1) * (+EVENT.timezone.slice(1, 3) * 60 + +EVENT.timezone.slice(4, 6));
+  const dayLabel = (dt, withYear) => {
+    const t = new Date(dt.getTime() + tzMin * 60000);
+    const md = `${pad(t.getUTCMonth() + 1)}.${pad(t.getUTCDate())}`;
+    return `${withYear ? t.getUTCFullYear() + "." : ""}${md} (${"日月火水木金土"[t.getUTCDay()]})`;
+  };
+  const sameDay = dayLabel(eventStart) === dayLabel(eventEnd);
+  $("meta").innerHTML =
+    `<span>${esc(EVENT.edition)}</span>` +
+    `<span><b>${dayLabel(eventStart, true)}</b> ${esc(EVENT.start)} – ${sameDay ? "" : `<b>${dayLabel(eventEnd)}</b> `}${esc(EVENT.end)} </span>` +
+    `<span>ON ${esc(EVENT.platform.name)}</span>`;
+  $("title").innerHTML = EVENT.titleEn.map((l) => `<span class="en">${l}</span>`).join("");
+  $("title-ja").textContent = EVENT.titleJa;
+  $("tagline").textContent = EVENT.tagline;
+  $("cta").href = EVENT.platform.url;
+  $("hashtag").textContent = EVENT.hashtag;
+  $("credit").textContent = EVENT.organizer;
+  $("tt-note").textContent = `全${slots.length}枠 ／ 時刻は日本時間`;
+  $("cast-note").textContent = `${EVENT.cast.length}名出演`;
+
+  // Host: big card beside the title, and first in the cast list
+  const hostId = EVENT.host && EVENT.host.id;
+  const host = castById[hostId];
+  if (host) {
+    const go = host.link
+      ? `<a class="host-link" href="${esc(host.link)}">ツイキャスを見る</a>`
+      : "";
+    $("host").innerHTML = `
+      <span class="host-badge">主催 HOST</span>
+      ${avatar(host)}
+      <span class="host-label">${esc(EVENT.host.label || "主催")}</span>
+      <span class="host-name">${esc(host.name)}</span>
+      ${EVENT.host.message ? `<p class="host-msg">${esc(EVENT.host.message)}</p>` : ""}
+      ${go}`;
+  } else {
+    $("host").remove();
+  }
+  const castOrder = host ? [host, ...EVENT.cast.filter((c) => c !== host)] : EVENT.cast;
+
+  $("cast-grid").innerHTML = castOrder.map((c, i) => {
+    const tag = c.link ? "a" : "div";
+    const href = c.link ? ` href="${esc(c.link)}"` : "";
+    const isHost = c === host;
+    return `<${tag} class="member${isHost ? " is-host" : ""}"${href}>
+      <span class="ch">${isHost ? "主催" : `CH.${pad(i + 1)}`}</span>
+      ${avatar(c)}
+      <span class="name">${esc(c.name)}</span>
+      <span class="role">${esc(c.role)}</span>
+    </${tag}>`;
+  }).join("");
+
+  function renderRundown(now) {
+    const nowIdx = slots.findIndex((s) => now >= s.s && now < s.e);
+    const nextIdx = nowIdx >= 0 ? nowIdx + 1 : slots.findIndex((s) => now < s.s);
+    $("rundown").innerHTML = slots.map((s, i) => {
+      let cls = "", state = "";
+      if (i === nowIdx) { cls = "now"; state = "● ON AIR"; }
+      else if (now >= s.e) { cls = "done"; state = "終了"; }
+      else if (i === nextIdx) { cls = "next"; state = "NEXT"; }
+      const mins = Math.round((s.e - s.s) / 60000);
+      return `<li class="cue ${cls}">
+        ${state ? `<span class="state">${state}</span>` : ""}
+        <span class="no">#${pad(i + 1)}</span>
+        <span class="time">${esc(s.start)} – ${esc(s.end)}<small>${mins}分</small></span>
+        <div><h3>${esc(s.title)}</h3>${s.note ? `<p>${esc(s.note)}</p>` : ""}</div>
+        <span class="who">${s.cast.map((id) => avatar(castById[id])).join("")}</span>
+      </li>`;
+    }).join("");
+  }
+
+  let lastRundownMinute = -1;
+  function tick() {
+    const now = new Date();
+    const live = now >= eventStart && now < eventEnd;
+    const over = now >= eventEnd;
+    $("tally").classList.toggle("live", live);
+    $("tally-text").textContent = live ? "ON AIR" : over ? "OFF AIR" : "STANDBY";
+    $("cta-text").textContent = live ? "いますぐ視聴する" : over ? "アーカイブを見る" : "配信ページを開く";
+
+    const target = live ? eventEnd : eventStart;
+    $("count-label").textContent = live ? "配信終了まで" : over ? "配信は終了しました" : "配信開始まで";
+    let diff = Math.max(0, target - now);
+    const d = Math.floor(diff / 864e5); diff -= d * 864e5;
+    const h = Math.floor(diff / 36e5);  diff -= h * 36e5;
+    const m = Math.floor(diff / 6e4);   diff -= m * 6e4;
+    const s = Math.floor(diff / 1e3);
+    const unit = (v, l) => `<div><b>${pad(v)}</b><span>${l}</span></div>`;
+    $("count").innerHTML = over ? "" :
+      unit(d, "DAYS") + `<span class="sep">:</span>` + unit(h, "HRS") + `<span class="sep">:</span>` +
+      unit(m, "MIN") + `<span class="sep">:</span>` + unit(s, "SEC");
+
+
+    const minute = Math.floor(now / 6e4);
+    if (minute !== lastRundownMinute) { lastRundownMinute = minute; renderRundown(now); }
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
