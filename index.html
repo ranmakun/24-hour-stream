@@ -331,11 +331,11 @@ const EVENT = {
   timezone: "+09:00",
   platform: { name: "Twitcasting", url: "https://twitcasting.tv/c:ranranranmakun" },
   hashtag: "#12時間耐久配信",
-  organizer: "主催：らんまくん",
+  organizer: "企画：らんまくん",
 
   host: {
     id: "ranranranmakun",
-    label: "企画・主催",
+    label: "企画",
     message: "12時間、最後まで笑って走り切ります！ちょっとでも覗きに来てくれたらうれしいです。",
   },
 
@@ -420,7 +420,7 @@ const EVENT = {
   $("cta").href = EVENT.platform.url;
   $("hashtag").textContent = EVENT.hashtag;
   $("credit").textContent = EVENT.organizer;
-  $("tt-note").textContent = `全${slots.length}枠 ／ 時刻は日本時間`;
+  $("tt-note").textContent = `全${slots.length}枠`;
   $("cast-note").textContent = `${EVENT.cast.length}名出演`;
 
   // Host: big card beside the title, and first in the cast list
